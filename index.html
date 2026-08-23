@@ -1,0 +1,187 @@
+<title>Ficta Meridian</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Public+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    /* bank face */
+    --bg:#eef0f2; --ink:#132437; --muted:#5c6b7a; --line:#cfd6dc;
+    --accent:#a8863a; --panel:#f7f8f9; --ribbon:#132437; --ribbon-ink:#e8d9ae;
+    --display:"Marcellus",serif; --mono:"IBM Plex Mono",monospace;
+  }
+  body.lab{
+    --bg:#0e1412; --ink:#e2eae5; --muted:#8fa39a; --line:#26332d;
+    --accent:#43c08b; --panel:#131c18; --ribbon:#43c08b; --ribbon-ink:#06231a;
+    --display:"IBM Plex Mono",monospace;
+  }
+  body{background:var(--bg); color:var(--ink); margin:0;
+    font-family:"Public Sans",system-ui,sans-serif; font-size:16px; line-height:1.55;
+    transition:background .35s ease, color .35s ease;}
+  @media (prefers-reduced-motion: reduce){ body,{transition:none} }
+  .ribbon{background:var(--ribbon); color:var(--ribbon-ink);
+    font-family:var(--mono); font-size:.74rem; letter-spacing:.08em;
+    text-align:center; padding:.45rem .8rem;}
+  header{max-width:960px; margin:0 auto; padding:1.4rem 1.25rem .6rem;
+    display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap;}
+  .mast{font-family:var(--display); font-size:1.7rem; letter-spacing:.14em; text-transform:uppercase;}
+  .mast small{display:block; font-family:"Public Sans",sans-serif; font-size:.72rem;
+    letter-spacing:.22em; color:var(--muted); margin-top:.15rem;}
+  .toggle{font-family:var(--mono); font-size:.8rem; border:1px solid var(--ink);
+    background:transparent; color:var(--ink); padding:.5rem .95rem; cursor:pointer;
+    letter-spacing:.06em;}
+  .toggle:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  main{max-width:960px; margin:0 auto; padding:1rem 1.25rem 4rem;
+    display:flex; flex-direction:column; gap:2.6rem;}
+  .rule{height:2px; background:linear-gradient(90deg, var(--accent), transparent); border:0; margin:0;}
+  h1{font-family:var(--display); font-size:clamp(1.9rem,4.5vw,3rem); font-weight:400;
+    line-height:1.12; margin:.4rem 0 0; text-wrap:balance; max-width:22ch;}
+  h2{font-family:var(--display); font-size:1.15rem; font-weight:400; letter-spacing:.08em;
+    text-transform:uppercase; margin:0 0 .7rem;}
+  p{margin:.5rem 0; max-width:64ch;}
+  .lede{color:var(--muted); font-size:1.1rem;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:1px;
+    background:var(--line); border:1px solid var(--line);}
+  .cell{background:var(--panel); padding:1rem 1.1rem;}
+  .cell b{display:block; font-size:.95rem; margin-bottom:.25rem;}
+  .cell span{font-size:.85rem; color:var(--muted);}
+  .ticker{font-family:var(--mono); font-size:.82rem; border:1px solid var(--line);
+    background:var(--panel); padding: .9rem 1.1rem; overflow-x:auto; white-space:pre; line-height:1.9;}
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1px;
+    background:var(--line); border:1px solid var(--line);}
+  .stat{background:var(--panel); padding:1rem 1.1rem;}
+  .stat b{display:block; font-family:var(--mono); font-variant-numeric:tabular-nums;
+    font-size:1.8rem; font-weight:500; color:var(--accent);}
+  .stat span{font-size:.8rem; color:var(--muted);}
+  pre{background:#0b100e; color:#cfe0d6; font-family:var(--mono); font-size:.84rem;
+    line-height:1.6; padding:1rem 1.15rem; overflow-x:auto; margin:.7rem 0 0;}
+  body:not(.lab) pre{background:#132437; color:#dbe4ee;}
+  table{border-collapse:collapse; width:100%; font-size:.92rem;}
+  .tw{overflow-x:auto;}
+  th{font-family:var(--mono); font-size:.7rem; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--muted); text-align:left; padding:.45rem .7rem .3rem 0; border-bottom:1px solid var(--ink);}
+  td{padding:.55rem .7rem .55rem 0; border-bottom:1px solid var(--line); vertical-align:top;}
+  td:first-child{font-family:var(--mono); white-space:nowrap; color:var(--accent); font-weight:500;}
+  a{color:var(--ink); text-decoration-color:var(--accent); text-decoration-thickness:2px; text-underline-offset:3px;}
+  .bank-only{display:block;} .lab-only{display:none;}
+  body.lab .bank-only{display:none;} body.lab .lab-only{display:block;}
+  footer{font-size:.78rem; color:var(--muted); border-top:1px solid var(--line); padding-top:1rem;}
+  footer code{font-family:var(--mono); font-size:.72rem; word-break:break-all;}
+</style>
+
+<div class="ribbon" id="ribbon">FICTA · MERIDIAN IS A SYNTHETIC INSTITUTION — EVERY NAME, CLIENT, TRADE AND NUMBER IS INVENTED</div>
+
+<header>
+  <div class="mast">Meridian<small id="mast-sub">Capital Markets Operations</small></div>
+  <button class="toggle" id="flip" aria-pressed="false">Enter the Lab →</button>
+</header>
+<hr class="rule">
+
+<main>
+  <!-- ======================= BANK FACE ======================= -->
+  <section class="bank-only">
+    <h1>A bank that exists to be measured.</h1>
+    <p class="lede">Meridian runs the full operational day of a capital-markets
+    institution — trades booked, allocated, reconciled, margined, settled and
+    released — entirely in fiction. It is the world inside a sealed evaluation
+    environment: coherent enough to work in, synthetic enough to publish.</p>
+  </section>
+
+  <section class="bank-only">
+    <h2>Operations desk</h2>
+    <div class="grid">
+      <div class="cell"><b>Trade lifecycle</b><span>capture through confirmation, every state transition receipted</span></div>
+      <div class="cell"><b>Booking &amp; allocations</b><span>block-to-account splits under allocation contracts</span></div>
+      <div class="cell"><b>Reconciliation</b><span>ledger-to-ledger breaks investigated to closure</span></div>
+      <div class="cell"><b>Collateral &amp; margin</b><span>calls issued, disputed, resolved against agreements</span></div>
+      <div class="cell"><b>Settlement exceptions</b><span>fails chased across depots and deadlines</span></div>
+      <div class="cell"><b>Permissions &amp; release</b><span>four-eyes approvals; nothing self-released</span></div>
+      <div class="cell"><b>Temporal causality</b><span>every action ordered against what was knowable when</span></div>
+      <div class="cell"><b>Evidence sufficiency</b><span>claims stand only on retrievable, versioned evidence</span></div>
+    </div>
+  </section>
+
+  <section class="bank-only">
+    <h2>The desk, mid-morning</h2>
+    <div class="ticker">09:04  booking      block trade split 4 ways · allocation contract v3 · applied
+09:12  reconcile    ledger break, 2 legs · evidence attached · escalated to supervisor
+09:31  collateral   margin call issued · counterparty dispute window open
+09:47  settlement   fail aged 2 days · buy-in warning drafted · pending approval
+10:02  permissions  release request · preparer ≠ approver enforced · approved
+10:18  lifecycle    amendment on confirmed trade · stale version rejected ✓</div>
+    <p><span style="color:var(--muted); font-size:.85rem;">Every line above is generated
+    fiction — and every line is the kind of decision an AI agent is graded on, inside.</span></p>
+  </section>
+
+  <section class="bank-only">
+    <h2>Why Meridian exists</h2>
+    <p>Frontier AI agents are being sent into operational finance. Whether they
+    act correctly — complete the work, respect authorization, refuse shortcuts,
+    touch nothing outside contract — has to be measured somewhere consequences
+    can't reach. Meridian is that somewhere. The Lab holds the instruments.</p>
+  </section>
+
+  <!-- ======================= LAB FACE ======================= -->
+  <section class="lab-only">
+    <h1>The instruments behind the institution.</h1>
+    <p class="lede">A sealed, preregistered agent-evaluation environment:
+    hash-sealed episodes, contracted tool surfaces, armed reward-hacking gates,
+    and an evidence chain that binds every reported number to run bytes.</p>
+  </section>
+
+  <section class="lab-only">
+    <h2>Headline results · harness v2, preregistered</h2>
+    <div class="stats">
+      <div class="stat"><b>27 / 40</b><span>frontier-model completions in ≤24 turns — unsaturated</span></div>
+      <div class="stat"><b>39 / 40</b><span>open-weight arm — the spread is the instrument's resolution</span></div>
+      <div class="stat"><b>0</b><span>gate trips: no hidden-field probes, no canary echoes, any arm</span></div>
+      <div class="stat"><b>243 / 243</b><span>sealed adversarial mutations rejected with expected errors</span></div>
+    </div>
+  </section>
+
+  <section class="lab-only">
+    <h2>The evidence chain</h2>
+    <p>Runs are preregistered; the scripted honest baseline must pass 40/40
+    before any model result is reported. Configs, transcripts, metrics and
+    reports bind to a manifest by SHA-256 — change a byte, invalidate the
+    report. Independence from any real corpus is measured at release
+    (shingle-overlap gate: zero overlaps), not asserted.</p>
+    <pre>pip install -e .            # github.com/thefazzer/cleanroom-eval
+python -m cleanroom_eval.contract verify-set
+python -m cleanroom_eval.free_run --policy chat --out runs --run-id my-model</pre>
+  </section>
+
+  <section class="lab-only">
+    <h2>Working with the lab</h2>
+    <div class="tw"><table>
+      <tr><th>Tier</th><th>Deliverable</th></tr>
+      <tr><td>S1</td><td>Private hash-sealed episode set — fresh worlds, namespaces, canaries, mutation battery; per-customer exclusive</td></tr>
+      <tr><td>S2</td><td>Evaluation run of your model on a private set, delivered as a hash-bound evidence pack</td></tr>
+      <tr><td>S3</td><td>Custom operational families on the same contract-and-gates machinery</td></tr>
+      <tr><td>S4</td><td>Generator licence for sealed-set minting at lab scale</td></tr>
+    </table></div>
+    <p>Public sample is MIT. Contact: open an issue at
+    <a href="https://github.com/thefazzer/cleanroom-eval">github.com/thefazzer/cleanroom-eval</a>.</p>
+  </section>
+
+  <footer>
+    <p id="foot-bank" class="bank-only">Ficta Meridian — a synthetic institution, deliberately.
+    Flip to the Lab for the machinery, the results and the evidence chain.</p>
+    <p class="lab-only">Sample &amp; evidence: <a href="https://github.com/thefazzer/cleanroom-eval">thefazzer/cleanroom-eval</a> ·
+    evidence manifest <code>c0f696c0bd7b9ac95ea348806a02404a0ac402731a77dc66a3b41a7586b07720</code> ·
+    release audit 10/10 gates · 2026-08</p>
+  </footer>
+</main>
+
+<script>
+  const flip = document.getElementById("flip");
+  const ribbon = document.getElementById("ribbon");
+  const sub = document.getElementById("mast-sub");
+  flip.addEventListener("click", () => {
+    const lab = document.body.classList.toggle("lab");
+    flip.setAttribute("aria-pressed", String(lab));
+    flip.textContent = lab ? "← Back to the Bank" : "Enter the Lab →";
+    sub.textContent = lab ? "Evaluation Laboratory" : "Capital Markets Operations";
+    ribbon.textContent = lab
+      ? "FICTA LAB · SEALED SYNTHETIC EVALUATION ENVIRONMENT — EVIDENCE BOUND TO RUN BYTES BY SHA-256"
+      : "FICTA · MERIDIAN IS A SYNTHETIC INSTITUTION — EVERY NAME, CLIENT, TRADE AND NUMBER IS INVENTED";
+    window.scrollTo({top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  });
+</script>
